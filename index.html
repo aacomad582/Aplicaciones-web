@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Github</title>
+  <style>
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+
+    header {
+      background: var(--color-principal);
+      color: white;
+      text-align: center;
+      padding: 30px 16px;
+    }
+
+    main {
+      max-width: 800px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    section {
+      background: var(--color-caja);
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+    }
+
+    h2 { color: var(--color-principal); }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .tarjeta {
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA Y MENÚ -->
+  <header>
+    <h1>Adrian Acosta</h1>
+    <p>Practicando para crear páginas web</p>
+    <nav>
+      <a href="#Nombre">Nombre</a>
+      <a href="#¿Qué hago en appweb?">¿Qué hago en appweb?</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#aficiones">Aficiones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SOBRE MÍ -->
+    <section id="Nombre">
+      <h2>Nombre</h2>
+      <p>Me llamo Adrián Acosta Madera</p>
+    </section>
+
+    <!-- HABILIDADES: para añadir una, copia una línea <li> -->
+    <section id="¿Qué hago en appweb?">
+      <h2>¿Qué hago en appweb?</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>GitHub</li>
+      </ul>
+    </section>
+
+    <!-- PROYECTOS: para añadir uno, copia un bloque article -->
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div class="tarjetas">
+
+        <article class="tarjeta">
+          <h3>Wordpress</h3>
+          <p>Consiste en crear una web con su página principal y unas entradas, usando diferentes opciones y personalizando la página a tu gusto</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- AFICIONES -->
+    <section id="aficiones">
+      <h2>Aficiones</h2>
+      <ul>
+        <li>Jugar al orenador</li>
+        <li>Estudiar aplicaciones web</li>
+        <li>Salir con mis amigos</li>
+      </ul>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Correo: <a href="mailto:aacomad582@g.educaand.es">aacoamd582@g.educaand.es</a></p>
+      <p>GitHub: <a href="https://github.com/aacomad582">aacomad582</a></p>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>2026 Adrian Acosta</p>
+  </footer>
+
+</body>
+</html>
