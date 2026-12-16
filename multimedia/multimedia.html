@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi pagina multimedia</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+  }
+
+  header {
+    background-color: #1f4e79;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+
+  nav {
+    background-color: #163a5a;
+    text-align: center;
+    padding: 10px;
+  }
+
+  nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  section {
+    width: 80%;
+    margin: 20px auto;
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #cccccc;
+  }
+
+  h2 {
+    color: #1f4e79;
+  }
+
+  /* imagen que cambia sola */
+  #presentacion {
+    display: block;
+    margin: 0 auto;
+    width: 600px;
+    max-width: 100%;
+    height: 340px;
+    object-fit: cover;
+  }
+
+  /* fotos pequenas */
+  .galeria img {
+    width: 30%;
+    margin: 5px;
+    border: 2px solid #1f4e79;
+    cursor: pointer;
+  }
+
+  video {
+    width: 45%;
+    margin: 5px;
+  }
+
+  audio {
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  footer {
+    background-color: #1f4e79;
+    color: white;
+    text-align: center;
+    padding: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Mi pagina multimedia</h1>
+  <p>Fotos, videos y musica</p>
+</header>
+
+<nav>
+  <a href="#fotos">Fotos</a>
+  <a href="#videos">Videos</a>
+  <a href="#musica">Musica</a>
+</nav>
+
+<section id="fotos">
+  <h2>Fotos</h2>
+
+  <!-- esta imagen cambia sola cada 3 segundos (mira el script de abajo) -->
+  <img id="presentacion" src="fotos/foto1.jpg" alt="Presentacion de fotos">
+
+  <h3>Galeria</h3>
+  <p>Haz clic en una foto pequeña para verla grande arriba.</p>
+
+  <!-- las fotos pequenas las crea el script de abajo -->
+  <div class="galeria" id="galeria"></div>
+</section>
+
+<section id="videos">
+  <h2>Videos</h2>
+  <video src="videos/video1.mp4" controls></video>
+  <video src="videos/video2.mp4" controls></video>
+</section>
+
+<section id="musica">
+  <h2>Musica</h2>
+
+  <p>Cancion 1</p>
+  <audio src="audio/cancion1.mp3" controls></audio>
+
+  <p>Cancion 2</p>
+  <audio src="audio/cancion2.mp3" controls></audio>
+
+  <p>Cancion 3</p>
+  <audio src="audio/cancion3.mp3" controls></audio>
+</section>
+
+<footer>
+  <p>Practica de Servicios en Red</p>
+</footer>
+
+<script>
+  // lista con las fotos que van a salir en la presentacion
+  var fotos = [
+    "fotos/foto1.jpg",
+    "fotos/foto2.jpg",
+    "fotos/foto3.jpg",
+    "fotos/foto4.jpg",
+    "fotos/foto5.jpg",
+    "fotos/foto6.jpg"
+  ];
+
+  var posicion = 0;
+
+  function cambiarFoto() {
+    posicion = posicion + 1;
+
+    // si llegamos al final volvemos a la primera
+    if (posicion >= fotos.length) {
+      posicion = 0;
+    }
+
+    document.getElementById("presentacion").src = fotos[posicion];
+  }
+
+  // cada 3000 milisegundos (3 segundos) se cambia la foto
+  setInterval(cambiarFoto, 3000);
+
+  // creamos las fotos pequenas de la galeria con un bucle for
+  var galeria = document.getElementById("galeria");
+
+  for (var i = 0; i < fotos.length; i++) {
+    var imagen = document.createElement("img");
+    imagen.src = fotos[i];
+    imagen.alt = "Foto " + (i + 1);
+    imagen.id = i;
+
+    // al hacer clic se muestra esa foto en la imagen grande
+    imagen.onclick = function () {
+      posicion = Number(this.id);
+      document.getElementById("presentacion").src = fotos[posicion];
+    };
+
+    galeria.appendChild(imagen);
+  }
+</script>
+
+</body>
+</html>
